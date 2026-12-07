@@ -99,7 +99,7 @@ jobs:
       - name: Upload SARIF to Code Scanning
         if: always() && env.CAN_UPLOAD_SARIF == 'true' && hashFiles('gitleaks.sarif') != ''
         continue-on-error: true # repo prywatne bez Code Security: nie blokuj, SARIF zostaje w artefakcie
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gitleaks.sarif
           category: gitleaks${{ inputs.artifact-suffix }}
@@ -154,7 +154,7 @@ jobs:
       - name: Upload SARIF to Code Scanning
         if: always() && env.CAN_UPLOAD_SARIF == 'true' && hashFiles('semgrep.sarif') != ''
         continue-on-error: true
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: semgrep.sarif
           category: semgrep${{ inputs.artifact-suffix }}
@@ -321,7 +321,7 @@ jobs:
 
       - name: Generate SBOM (CycloneDX)
         if: always() && steps.pm.outputs.pm != 'none'
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: ${{ inputs.working-directory }}
           format: cyclonedx-json
